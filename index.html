@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th,
+    td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #f4f4f4;
+    }
+  </style>
+  <body>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Website</th>
+        </tr>
+      </thead>
+      <tbody id="userTable">
+        <!-- Data will be rendered here -->
+      </tbody>
+    </table>
+
+    <script>
+      let table = document.getElementById("userTable");
+      const fetchUser = async () => {
+        try {
+          const response = await fetch(
+            "https://jsonplaceholder.typicode.com/users"
+          );
+          console.log(response);
+          const data = await response.json();
+          console.log(data);
+          let row = "";
+          data.forEach((userData) => {
+            row += `
+                        <tr>
+                <th>${userData.id}</th>
+                <th>${userData.name}</th>
+                <th>${userData.email}</th>
+                <th>${userData.phone}</th>
+                <th>${userData.website}</th>
+            </tr>
+                        `;
+                        table.innerHTML = row;
+          });
+        } catch (error) {
+          console.log("Error fetch API");
+        }
+      };
+      fetchUser();
+    </script>
+  </body>
+</html>
